@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pavani's Gala - Royal Memory Gallery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;family=Playfair+Display:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#23005c",
+                        "surface-container-high": "#322346",
+                        "surface": "#1a0b2e",
+                        "background": "#1a0b2e",
+                        "tertiary-container": "#ca8100",
+                        "surface-bright": "#413257",
+                        "error": "#ffb4ab",
+                        "outline": "#958ea0",
+                        "primary": "#d0bcff",
+                        "outline-variant": "#494454",
+                        "on-tertiary": "#472a00",
+                        "on-primary-container": "#340080",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "secondary-container": "#aa0266",
+                        "secondary-fixed": "#ffd9e4",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary": "#640039",
+                        "tertiary": "#ffb95f",
+                        "on-tertiary-container": "#3e2400",
+                        "surface-container": "#27183b",
+                        "primary-fixed-dim": "#d0bcff",
+                        "on-surface": "#eddcff",
+                        "inverse-surface": "#eddcff",
+                        "surface-container-low": "#231437",
+                        "secondary-fixed-dim": "#ffb0cd",
+                        "primary-container": "#a078ff",
+                        "on-surface-variant": "#cbc3d7",
+                        "on-secondary-container": "#ffbad3",
+                        "surface-variant": "#3d2e52",
+                        "inverse-primary": "#6d3bd7",
+                        "surface-dim": "#1a0b2e",
+                        "primary-fixed": "#e9ddff",
+                        "on-secondary-fixed": "#3e0022",
+                        "on-secondary-fixed-variant": "#8c0053",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-tint": "#d0bcff",
+                        "surface-container-lowest": "#150629",
+                        "surface-container-highest": "#3d2e52",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "secondary": "#ffb0cd",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#3c0091",
+                        "on-background": "#eddcff",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#38294d",
+                        "tertiary-fixed": "#ffddb8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Playfair Display"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "1.5", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["56px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(160, 120, 255, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(202, 129, 0, 0.1), transparent 25%);
+        }
+        
+        .glass-panel {
+            background: rgba(26, 11, 46, 0.6);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(208, 188, 255, 0.1);
+        }
+
+        .polaroid-card {
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d;
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-10px) scale(1.05) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(160, 120, 255, 0.3),
+                        0 0 20px rgba(208, 188, 255, 0.2) inset;
+            border-color: rgba(208, 188, 255, 0.4);
+            z-index: 10;
+        }
+
+        .sparkle-trail {
+            position: absolute;
+            pointer-events: none;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen relative overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/10 backdrop-blur-3xl border-b border-primary/20 bg-surface-container/30 shadow-[0_0_20px_rgba(208,188,255,0.3)] docked full-width top-0 hidden md:flex">
+<div class="font-display-lg-mobile md:font-display-lg text-primary-container drop-shadow-[0_0_10px_rgba(160,120,255,0.8)]">
+            PAVANI'S GALA
+        </div>
+<div class="flex items-center gap-gutter">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" style="font-variation-settings: 'FILL' 1;">lock_open</span>
+<span class="material-symbols-outlined text-primary hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" style="font-variation-settings: 'FILL' 1;">music_note</span>
+<span class="material-symbols-outlined text-primary hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+<span class="material-symbols-outlined text-primary hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" style="font-variation-settings: 'FILL' 1;">crown</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-[100px] md:pt-[120px] pb-[100px] px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="text-center mb-16 relative z-10">
+<div class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full glass-panel border border-primary/30 mb-6 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span>ROYAL MEMORY GALLERY</span>
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary drop-shadow-[0_0_15px_rgba(208,188,255,0.5)] mb-4">
+                A Universe of Memories
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                Journey through the captured moments of her majesty. Each frame a star, every smile a galaxy in this digital scrapbook of wonders.
+            </p>
+</header>
+<!-- Gallery Grid (Bento/Masonry Hybrid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
+<!-- Memory 1 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="A striking digital portrait of a majestic lady, bathed in soft, ethereal lighting, capturing a serene yet powerful mood, set against a dark, cosmic background with subtle starry textures." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP21Xnglj-l1PuzAv2mGA008jqRqRmNcw1UbygEaVWRaYznxqNpUuE2FzHciWrdE9oNK1-91P4wKNNH1eMsdK2bSLrzcSxIrsOgbMB2UKMl5BF1ePLv3hCTGxwecWz1xm_3YPjt75Lc_LokwCXT0xLAtFiJ1JLRKuDCABstiFPsKRLDtodpgZ7MylT675NPfL8eAsNh9WUE7TWBYlHi7LxLhGi7znhmLHXUZvKqxE_NUeLQoTtD3xmNxnaee3NEmOyAo1nezBeEA"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">This smile deserves a universe.</p>
+<p class="font-label-sm text-label-sm text-outline">Starlight Collection</p>
+</div>
+</article>
+<!-- Memory 2 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float-delayed mt-0 md:mt-12">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="A beautiful, vibrant photo of a special person in an elegant setting, illuminated by high-key, soft white lighting that creates a bright, modern aesthetic. The atmosphere is warm and inviting." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD34j9AFOBwLHqiPgoyIl9iQoyJ52AUrnxDVcRNb0fj-G8Gw8nKqfbDoyqjY1Iq0UKOhKYEnt30KlKC_-Px7Bn54Kvw_avBtqmynNivJpuomVnarb6VeDZbCKhj8EpxtKXG19eO3qpRqS3AfvaeuBrGszLEho8FQ6D0GLw8ngbSfHc6DfG_FI36S_CYT4mNzx3PhUWgK8r21Hu3J-K6x21aTgNvK7FT4kiL5x9Qeer7BzVheMR88EaEUm5aS_O49Si86ouUiIs-0g"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">Special person.</p>
+<p class="font-label-sm text-label-sm text-outline">Royal Archives</p>
+</div>
+</article>
+<!-- Memory 3 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="An atmospheric image depicting a special, mystical place. The scene features glowing elements suspended in a dark, moody environment, punctuated by intense accents of vibrant purple and red." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPqJfYR7GWRGBpDB0NVk6lAhCJ1UyEeNixSUwHo8ZH70TRyQJRow_CQjVkkAZG2qm8o2u_QihA8HhhcYDYR7pceMUkquO1Y8LEIyjpKzmS_SXt9gp8nXB3ojVp3ijE3uVsP0yWu3cvalzSjEZzWo5mOcwPkrYdehTiWg7KVCYH4BVy8n0jE-GaXYf_HnSf4ITsNiACHpqHiNcMNiQee22aMvGrGwyZ1PxcJrJV3rUSTCo6StRBSFAQ6n7nGMsRZNp3qTGE49eCJw"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">Special place.</p>
+<p class="font-label-sm text-label-sm text-outline">Wanderlust</p>
+</div>
+</article>
+<!-- Memory 4 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float-delayed mt-0 lg:mt-12">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="A stunning portrait of a queen-like figure, exuding confidence and grace. The lighting is cinematic, with soft rim light highlighting her features against a deep, dark galaxy backdrop." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVJ0RvGFF96c4Ag5dRy4QrEQxNmhPpvNOd5qPQGlcYNIt5RGVM_mQ4TEHzA4_XPR7NQi-O2fBIxUDR3sIiJaxRoJycdyFQXmUJJhin4leVM6TEateeXoqggV8WfYOfaUUMFc9nCnELnDRYtUB86j-yHXHiMzn_yosN1UwlWRH-CfIby_ZVwcc7jj2JJQHErKxXWOpne73W7n_oEg34fICG-Q-Jh2TkS2sBWHzPKl9nx4BDKhlyAbjRTwZzZazDgJnrFndAMM243w"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">A queen in her own galaxy.</p>
+<p class="font-label-sm text-label-sm text-outline">Sovereign Series</p>
+</div>
+</article>
+<!-- Memory 5 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="A beautifully composed photograph showing a magical moment unfolding. The scene is illuminated by soft, dreamy lighting, creating a nostalgic and enchanting mood typical of a high-end digital scrapbook." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9a7C2mA_9CZ1lFWEcE4d3auk90gxZkox-pNo3b_ZxmBobR20RLXoBzFFnJNqEvzwsbNby9tR0gMpjXrV4IOyfni6xx7njNoBMgerEVObOiScZMo_OWzE4M1MroxZI-25dFXo2geVJ4cgQvmFWrcO3DUQhxxFqZHMK-SkIGW2NtVTeoHyyMu_1xb-KrnEzzHUvNerrVIzXfcoBeNSHOVNj-pXQoJkkC72v8L0c04ht0WnySh-Lje8tM8IB2JFZrTTcLJfTmYzckQ"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">Every page, a memory.</p>
+<p class="font-label-sm text-label-sm text-outline">Chronicles</p>
+</div>
+</article>
+<!-- Memory 6 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float-delayed mt-0 md:mt-12 lg:mt-0">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="An abstract, star-like composition representing a cherished memory. Glowing fragments float in a dark void, colored in deep purples and bright cyans, evoking a sense of wonder and vastness." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACPYF6yzrtkmybts_gItHrfupcXUegu5Wx7zO7MIcuiwJJjGzTGL1ymKnru4kmX4LX2PRLgpHUGtpUhK1-4P1vdOWCMcHvxpQTjtAcpmJqtywt4MvSR6cZtnLBcZDCZDp4p7HnW5PWoP4DDKKXtCdSAmQXOWMKA8FwdPMFpZF3qIqcPxRN3kzyJOmDNL4YRIzCgTMWFKyehnAMrFlDCEal1IOKe2jEx2kpOt34ChI-T8wS5blHOLAKvUGP6MCypZ1fTx7Qny3kyQ"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">Every memory, a star.</p>
+<p class="font-label-sm text-label-sm text-outline">Constellations</p>
+</div>
+</article>
+<!-- Memory 7 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float mt-0 lg:mt-12">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="A captivating image highlighting an inner glow, perhaps a radiant portrait or a metaphorical light source. The lighting is focused and warm, standing out against a cooler, darker ambient background." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmiZYhnRAvsMYyQbb2fbsYSwJQDIpD9tfcpneGRqiwGmcmwiT4xGR_LRPTdU1fq5-2HZG-nRsoz1VsXqLe4PyPClFc2wVE7bQDIJY_Or_Yw2FNQacEVTcwN1zhX3ONsDiC40-CYcQQeu-1x4n4hpa6sKS0wjSu6fxF-GIElOiGcl44UgILXApZs5nLVa91gIJh3YtQqWN0SzWmckToijSm1FmLT12WjkDYFHcC8RMW9ie1pi285d4VGY9UYfZGxbik6IhVnzpD4w"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">The glow within.</p>
+<p class="font-label-sm text-label-sm text-outline">Luminescence</p>
+</div>
+</article>
+<!-- Memory 8 -->
+<article class="polaroid-card glass-panel rounded-xl p-4 flex flex-col gap-4 animate-float-delayed mt-0 md:mt-12">
+<div class="relative w-full aspect-[4/5] rounded-lg overflow-hidden border border-white/10 group">
+<div class="absolute inset-0 bg-surface/50 backdrop-blur-sm z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<button class="bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<img alt="A joyous, dynamic scene capturing a moment of pure happiness. The visual style is vibrant and energetic, with soft blurs indicating movement and bright, celebratory colors dominating the palette." class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVJ0RvGFF96c4Ag5dRy4QrEQxNmhPpvNOd5qPQGlcYNIt5RGVM_mQ4TEHzA4_XPR7NQi-O2fBIxUDR3sIiJaxRoJycdyFQXmUJJhin4leVM6TEateeXoqggV8WfYOfaUUMFc9nCnELnDRYtUB86j-yHXHiMzn_yosN1UwlWRH-CfIby_ZVwcc7jj2JJQHErKxXWOpne73W7n_oEg34fICG-Q-Jh2TkS2sBWHzPKl9nx4BDKhlyAbjRTwZzZazDgJnrFndAMM243w"/>
+</div>
+<div class="px-2 pb-2 text-center">
+<p class="font-title-lg text-title-lg text-primary-fixed mb-1">Infinite joy.</p>
+<p class="font-label-sm text-label-sm text-outline">Euphoria</p>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center px-4 max-w-md mx-auto fixed bottom-4 left-1/2 -translate-x-1/2 w-[90%] rounded-full border border-primary/30 bg-surface-container-highest/20 backdrop-blur-2xl bg-gradient-to-t from-surface-container-lowest/80 to-surface-container-highest/40 shadow-[0_8px_32px_rgba(0,0,0,0.5)] border-t border-white/10 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined text-xl mb-1">home</span>
+<span class="font-label-sm text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:bg-primary/10 transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined text-xl mb-1">magic_button</span>
+<span class="font-label-sm text-[10px] font-bold">Wishes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined text-xl mb-1">door_open</span>
+<span class="font-label-sm text-[10px]">Portals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined text-xl mb-1">account_circle</span>
+<span class="font-label-sm text-[10px]">Profile</span>
+</a>
+</nav>
+<!-- Interactive Sparkles Script -->
+<script>
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.8) {
+                createSparkle(e.pageX, e.pageY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle-trail';
+            
+            const size = Math.random() * 4 + 2;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            sparkle.style.left = (x - size/2) + 'px';
+            sparkle.style.top = (y - size/2) + 'px';
+            
+            document.body.appendChild(sparkle);
+
+            // Animate
+            const animationDuration = Math.random() * 1000 + 500;
+            const startOpacity = Math.random() * 0.5 + 0.3;
+            
+            sparkle.animate([
+                { opacity: startOpacity, transform: 'scale(1) translateY(0)' },
+                { opacity: 0, transform: `scale(0) translateY(${Math.random() * -50 - 20}px) translateX(${Math.random() * 40 - 20}px)` }
+            ], {
+                duration: animationDuration,
+                easing: 'cubic-bezier(0, .9, .57, 1)',
+                fill: 'forwards'
+            });
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, animationDuration);
+        }
+    </script>
+</body></html>

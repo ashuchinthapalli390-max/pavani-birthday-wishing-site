@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Troll vs Truth - PAVANI'S GALA</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config from Style Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#23005c",
+                      "surface-container-high": "#322346",
+                      "surface": "#1a0b2e",
+                      "background": "#1a0b2e",
+                      "tertiary-container": "#ca8100",
+                      "surface-bright": "#413257",
+                      "error": "#ffb4ab",
+                      "outline": "#958ea0",
+                      "primary": "#d0bcff",
+                      "outline-variant": "#494454",
+                      "on-tertiary": "#472a00",
+                      "on-primary-container": "#340080",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "secondary-container": "#aa0266",
+                      "secondary-fixed": "#ffd9e4",
+                      "on-tertiary-fixed": "#2a1700",
+                      "on-secondary": "#640039",
+                      "tertiary": "#ffb95f",
+                      "on-tertiary-container": "#3e2400",
+                      "surface-container": "#27183b",
+                      "primary-fixed-dim": "#d0bcff",
+                      "on-surface": "#eddcff",
+                      "inverse-surface": "#eddcff",
+                      "surface-container-low": "#231437",
+                      "secondary-fixed-dim": "#ffb0cd",
+                      "primary-container": "#a078ff",
+                      "on-surface-variant": "#cbc3d7",
+                      "on-secondary-container": "#ffbad3",
+                      "surface-variant": "#3d2e52",
+                      "inverse-primary": "#6d3bd7",
+                      "surface-dim": "#1a0b2e",
+                      "primary-fixed": "#e9ddff",
+                      "on-secondary-fixed": "#3e0022",
+                      "on-secondary-fixed-variant": "#8c0053",
+                      "on-primary-fixed-variant": "#5516be",
+                      "surface-tint": "#d0bcff",
+                      "surface-container-lowest": "#150629",
+                      "surface-container-highest": "#3d2e52",
+                      "on-error": "#690005",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "secondary": "#ffb0cd",
+                      "on-error-container": "#ffdad6",
+                      "on-primary": "#3c0091",
+                      "on-background": "#eddcff",
+                      "error-container": "#93000a",
+                      "inverse-on-surface": "#38294d",
+                      "tertiary-fixed": "#ffddb8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "unit": "8px",
+                      "margin-desktop": "64px",
+                      "container-max": "1440px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "title-lg": ["Plus Jakarta Sans"],
+                      "display-lg-mobile": ["Playfair Display"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "display-lg": ["Playfair Display"],
+                      "label-sm": ["JetBrains Mono"],
+                      "headline-md": ["Playfair Display"]
+              },
+              "fontSize": {
+                      "title-lg": ["20px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap');
+        
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(39, 24, 59, 0.4); /* surface-container with opacity */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(208, 188, 255, 0.1); /* primary with low opacity */
+        }
+
+        .royal-glow {
+            box-shadow: 0 0 30px rgba(160, 120, 255, 0.3);
+        }
+
+        /* Interaction Animation Classes */
+        .icon-crack {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        .icon-reveal {
+            animation: bloom 0.8s ease-out forwards;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0.5); opacity: 0; filter: drop-shadow(0 0 0px rgba(255, 185, 95, 0)); }
+            50% { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 20px rgba(255, 185, 95, 0.8)); }
+            100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 10px rgba(255, 185, 95, 0.5)); color: theme('colors.tertiary'); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Atmospheric Background -->
+<div class="fixed inset-0 z-[-2] bg-gradient-to-br from-[#0a0a0c] to-[#1a0b2e]"></div>
+<div class="fixed inset-0 z-[-1] opacity-20 pointer-events-none mix-blend-screen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDYRk47ibVA8LYBEHHcLwPRlQBUjImAy3KoGhFN81pajrOyntZLKGEujZuNpvYo_pACkRUi-s-PMyrsCnfWMwyIvqpZVaxML7LNe0PgTNtrvSkyXDN5t_kWTins0xptt20rWT8t-PKbejfl9UMLe102JeXM__5C7fc5UbaW-kT3t-G2-mw6u6ERUibcH8nrizsjshfEMnJvSOmGRfuUgTClYWG1Z6Jq2rtvKSMbQNA85gFL66SLtcFK85cBRRvXtsIXq3h1iOyy2g'); background-size: cover; background-position: center; mask-image: linear-gradient(to bottom, black 20%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 100%);"></div>
+<!-- TopNavBar (Web & Mobile Shell) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/10 backdrop-blur-3xl border-b border-primary/20 bg-surface-container/30 shadow-[0_0_20px_rgba(208,188,255,0.3)]">
+<div class="font-display-lg-mobile md:font-display-lg text-primary-container drop-shadow-[0_0_10px_rgba(160,120,255,0.8)] tracking-tight">
+            PAVANI'S GALA
+        </div>
+<div class="hidden md:flex gap-6 items-center">
+<span class="text-on-surface-variant font-medium hover:text-primary-container transition-all duration-300 cursor-pointer">Home</span>
+<span class="text-primary-fixed font-bold border-b-2 border-primary hover:text-primary-container transition-all duration-300 cursor-pointer">Wishes</span>
+<span class="text-on-surface-variant font-medium hover:text-primary-container transition-all duration-300 cursor-pointer">Portals</span>
+<span class="text-on-surface-variant font-medium hover:text-primary-container transition-all duration-300 cursor-pointer">Profile</span>
+</div>
+<div class="flex gap-4 text-primary">
+<span class="material-symbols-outlined hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer">lock_open</span>
+<span class="material-symbols-outlined hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer">music_note</span>
+<span class="material-symbols-outlined hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer">volume_up</span>
+<span class="material-symbols-outlined hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer">crown</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center pt-32 pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full z-10 relative">
+<!-- Header Section -->
+<div class="text-center mb-16 max-w-2xl">
+<div class="inline-block px-4 py-1 mb-6 rounded-full glass-panel border-tertiary/30 text-tertiary font-label-sm uppercase tracking-widest text-label-sm">
+                Troll vs Truth
+            </div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-on-surface mb-4 drop-shadow-md">
+                What I say outside <br/><span class="text-primary-container italic">vs what I feel inside</span>
+</h1>
+<p class="font-title-lg text-title-lg text-primary-fixed-dim bg-surface-container-high/50 p-4 rounded-xl border border-primary/20 backdrop-blur-sm inline-block shadow-lg mt-4">
+                "Bot ani pilichina… heart lo ninnu princess laga feel avuthanu."
+            </p>
+</div>
+<!-- Bento Grid Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter w-full">
+<!-- Card 1: The Bot (Interactive) -->
+<div class="glass-panel rounded-2xl p-8 flex flex-col items-center text-center group cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(208,188,255,0.2)] border-b-4 border-b-outline-variant hover:border-b-primary-container relative overflow-hidden" id="bot-card">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center mb-6 shadow-inner border border-outline/20 relative z-10" id="icon-container">
+<span class="material-symbols-outlined text-4xl text-outline transition-all duration-300" id="bot-icon" style="font-variation-settings: 'FILL' 0;">smart_toy</span>
+<span class="material-symbols-outlined text-4xl text-tertiary absolute opacity-0 scale-50" id="crown-icon" style="font-variation-settings: 'FILL' 1;">crown</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-3 relative z-10">The Bot</h3>
+<p class="font-body-md text-body-md text-on-surface-variant relative z-10">
+                    I call you bot because teasing you became normal.
+                </p>
+<div class="mt-6 font-label-sm text-label-sm text-primary/70 animate-pulse relative z-10" id="interaction-hint">
+                    Tap to reveal truth
+                </div>
+</div>
+<!-- Card 2: The Princess -->
+<div class="glass-panel rounded-2xl p-8 flex flex-col items-center text-center group transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(255,185,95,0.15)] border-b-4 border-b-tertiary/30 hover:border-b-tertiary">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center mb-6 shadow-inner border border-tertiary/20">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-3">The Princess</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    But inside my heart, you always feel like a princess.
+                </p>
+</div>
+<!-- Card 3: The Queen -->
+<div class="glass-panel rounded-2xl p-8 flex flex-col items-center text-center group transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(255,176,205,0.15)] border-b-4 border-b-secondary/30 hover:border-b-secondary">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center mb-6 shadow-inner border border-secondary/20 relative">
+<!-- Subtle bloom behind star -->
+<div class="absolute inset-0 rounded-full bg-secondary opacity-20 blur-md"></div>
+<span class="material-symbols-outlined text-4xl text-secondary z-10" style="font-variation-settings: 'FILL' 1;">kid_star</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-3">The Queen</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Your smile, your attitude, your journey — everything has queen energy.
+                </p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only Shell) -->
+<nav class="md:hidden fixed bottom-6 left-0 right-0 z-50 flex justify-around items-center px-4 max-w-md mx-auto bg-surface-container-highest/20 backdrop-blur-2xl rounded-full border border-primary/30 shadow-[0_8px_32px_rgba(0,0,0,0.5)] border-t border-white/10 py-2">
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-[10px] mt-1 hidden sm:block">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] animate-pulse-slow">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+<span class="font-label-sm text-[10px] mt-1 hidden sm:block">Wishes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all">
+<span class="material-symbols-outlined">door_open</span>
+<span class="font-label-sm text-[10px] mt-1 hidden sm:block">Portals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-sm text-[10px] mt-1 hidden sm:block">Profile</span>
+</div>
+</nav>
+<!-- Interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const botCard = document.getElementById('bot-card');
+            const botIcon = document.getElementById('bot-icon');
+            const crownIcon = document.getElementById('crown-icon');
+            const interactionHint = document.getElementById('interaction-hint');
+            let isRevealed = false;
+
+            botCard.addEventListener('click', () => {
+                if(isRevealed) return; // Only trigger once
+
+                // Add cracking animation to bot
+                botIcon.classList.add('icon-crack');
+                
+                // Change border color to signify change
+                botCard.classList.remove('border-b-outline-variant');
+                botCard.classList.add('border-b-tertiary', 'royal-glow');
+                
+                interactionHint.style.opacity = '0';
+
+                // After crack animation, hide bot and reveal crown
+                setTimeout(() => {
+                    botIcon.style.opacity = '0';
+                    botIcon.style.transform = 'scale(0)';
+                    
+                    crownIcon.classList.remove('opacity-0', 'scale-50');
+                    crownIcon.classList.add('icon-reveal');
+                    
+                    isRevealed = true;
+                }, 400); // Matches crack animation duration roughly
+            });
+        });
+    </script>
+</body></html>

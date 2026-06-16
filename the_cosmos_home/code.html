@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pavani's Gala - Home</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config injected from Style Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#1a0b2e",
+                      "secondary-fixed": "#ffd9e4",
+                      "secondary": "#ffb0cd",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "tertiary": "#ffb95f",
+                      "inverse-primary": "#6d3bd7",
+                      "surface-container": "#27183b",
+                      "surface-tint": "#d0bcff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-container-low": "#231437",
+                      "primary": "#d0bcff",
+                      "surface-container-lowest": "#150629",
+                      "outline-variant": "#494454",
+                      "on-primary-container": "#340080",
+                      "surface-bright": "#413257",
+                      "primary-container": "#a078ff",
+                      "primary-fixed": "#e9ddff",
+                      "inverse-on-surface": "#38294d",
+                      "on-primary": "#3c0091",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#eddcff",
+                      "on-secondary-fixed-variant": "#8c0053",
+                      "primary-fixed-dim": "#d0bcff",
+                      "error": "#ffb4ab",
+                      "on-tertiary-container": "#3e2400",
+                      "surface-container-high": "#322346",
+                      "surface-variant": "#3d2e52",
+                      "on-secondary-container": "#ffbad3",
+                      "secondary-container": "#aa0266",
+                      "on-surface-variant": "#cbc3d7",
+                      "surface-container-highest": "#3d2e52",
+                      "on-secondary-fixed": "#3e0022",
+                      "background": "#1a0b2e",
+                      "inverse-surface": "#eddcff",
+                      "on-secondary": "#640039",
+                      "error-container": "#93000a",
+                      "on-primary-fixed-variant": "#5516be",
+                      "outline": "#958ea0",
+                      "on-tertiary": "#472a00",
+                      "surface-dim": "#1a0b2e",
+                      "on-surface": "#eddcff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "tertiary-container": "#ca8100",
+                      "secondary-fixed-dim": "#ffb0cd",
+                      "on-error": "#690005",
+                      "tertiary-fixed": "#ffddb8",
+                      "on-primary-fixed": "#23005c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "container-max": "1440px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Playfair Display"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Playfair Display"],
+                      "title-lg": ["Plus Jakarta Sans"],
+                      "display-lg-mobile": ["Playfair Display"],
+                      "label-sm": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Cinematic Glassmorphism Base Styles */
+        body {
+            background-color: #0a0a0c;
+            background-image: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #0a0a0c 100%);
+            color: #eddcff; /* on-background */
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Cosmic Dust Background Pattern */
+        .cosmic-dust {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        /* Starfield Texture Overlay */
+        .starfield-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        /* Glowing Border Animation */
+        @keyframes border-glow {
+            0% { border-color: rgba(160, 120, 255, 0.3); box-shadow: 0 0 10px rgba(160, 120, 255, 0.2) inset; }
+            50% { border-color: rgba(208, 188, 255, 0.8); box-shadow: 0 0 20px rgba(208, 188, 255, 0.5) inset; }
+            100% { border-color: rgba(160, 120, 255, 0.3); box-shadow: 0 0 10px rgba(160, 120, 255, 0.2) inset; }
+        }
+
+        .glass-card {
+            background-color: rgba(26, 11, 46, 0.4); /* surface with opacity */
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(208, 188, 255, 0.2); /* primary with opacity */
+            border-radius: 0.75rem; /* xl */
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(208, 188, 255, 0.5);
+            box-shadow: 0 0 30px rgba(160, 120, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .royal-gradient-text {
+            background: linear-gradient(to right, #d0bcff, #ffb0cd); /* primary to secondary */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary-glow {
+            background: linear-gradient(135deg, rgba(160, 120, 255, 0.8) 0%, rgba(255, 176, 205, 0.8) 100%);
+            border: 1px solid rgba(255, 185, 95, 0.5); /* tertiary/gold border */
+            box-shadow: 0 0 20px rgba(160, 120, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-glow:hover {
+            box-shadow: 0 0 40px rgba(160, 120, 255, 0.6);
+            border-color: #ffb95f; /* tertiary/gold */
+            transform: scale(1.05);
+        }
+
+        .btn-secondary-glass {
+            background: rgba(39, 24, 59, 0.6); /* surface-container with opacity */
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(208, 188, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary-glass:hover {
+            background: rgba(61, 46, 82, 0.8); /* surface-variant */
+            border-color: #d0bcff;
+        }
+        
+        .royal-badge {
+            background: linear-gradient(135deg, rgba(255, 185, 95, 0.2), rgba(202, 129, 0, 0.4));
+            border: 1px solid #ffb95f;
+            box-shadow: inset 0 0 10px rgba(255, 185, 95, 0.3);
+            color: #ffddb8;
+        }
+        
+        /* Floating Animation for Elements */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-float-delayed {
+            animation: float 7s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d2e52;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a078ff;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Elements -->
+<div class="cosmic-dust"></div>
+<div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-container blur-[150px] opacity-20 pointer-events-none z-0"></div>
+<div class="fixed bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-secondary blur-[180px] opacity-10 pointer-events-none z-0"></div>
+<!-- TopNavBar (Web) -->
+<nav class="hidden md:flex fixed top-0 w-full z-50 justify-between items-center px-margin-desktop py-4 bg-surface/10 backdrop-blur-3xl shadow-[0_0_20px_rgba(208,188,255,0.3)] border-b border-primary/20 bg-surface-container/30">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-primary-container drop-shadow-[0_0_10px_rgba(160,120,255,0.8)] tracking-wide">PAVANI'S GALA</span>
+<div class="flex items-center ml-8 gap-6">
+<!-- Navigation Links -->
+<!-- Active: Home -->
+<a class="text-primary-fixed font-bold border-b-2 border-primary pb-1 flex items-center gap-2 hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm uppercase">Home</span>
+</a>
+<a class="text-on-surface-variant font-medium pb-1 flex items-center gap-2 hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" href="#">
+<span class="material-symbols-outlined">magic_button</span>
+<span class="font-label-sm text-label-sm uppercase">Wishes</span>
+</a>
+<a class="text-on-surface-variant font-medium pb-1 flex items-center gap-2 hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" href="#">
+<span class="material-symbols-outlined">door_open</span>
+<span class="font-label-sm text-label-sm uppercase">Portals</span>
+</a>
+<a class="text-on-surface-variant font-medium pb-1 flex items-center gap-2 hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-sm text-label-sm uppercase">Profile</span>
+</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Unlock Count / Royal Tier indicator -->
+<div class="flex items-center gap-2 bg-surface-container/50 border border-primary/30 rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-tertiary">vpn_key</span>
+<span class="font-label-sm text-label-sm text-on-surface">0/10 UNLOCKED</span>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-primary active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined">lock_open</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-primary active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined">music_note</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-primary active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant transition-colors text-primary active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined text-tertiary drop-shadow-[0_0_8px_rgba(255,185,95,0.8)]">crown</span>
+</button>
+</div>
+</nav>
+<!-- TopNavBar (Mobile Header - Simplified) -->
+<header class="md:hidden fixed top-0 w-full z-50 flex justify-center items-center px-margin-mobile py-4 bg-surface/10 backdrop-blur-3xl shadow-[0_0_20px_rgba(208,188,255,0.3)] border-b border-primary/20 bg-surface-container/30">
+<span class="font-display-lg-mobile text-display-lg-mobile text-primary-container drop-shadow-[0_0_10px_rgba(160,120,255,0.8)]">PAVANI'S GALA</span>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-24 md:pt-32 pb-32 min-h-screen flex flex-col items-center justify-center max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section -->
+<section class="relative w-full flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-24 mb-24 min-h-[716px]">
+<!-- 3D Galaxy Portal Background / Centerpiece -->
+<div aria-hidden="true" class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-80 mix-blend-screen">
+<div class="w-[300px] h-[300px] md:w-[600px] md:h-[600px] relative">
+<!-- Embedded Animation -->
+<!-- STITCH_THREEJS_START:ANIMATION_3 class="absolute inset-0 w-full h-full rounded-full" -->
+<div class="absolute inset-0 w-full h-full rounded-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_3" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_3');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// Add ambient light
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambientLight);
+
+const pointLight = new THREE.PointLight(0xf59e0b, 2, 100);
+pointLight.position.set(5, 5, 5);
+scene.add(pointLight);
+
+// Create a Royal Galaxy Portal (Torus + Particles)
+const geometry = new THREE.TorusGeometry(3, 0.1, 16, 100);
+const material = new THREE.MeshPhongMaterial({ 
+    color: 0x8b5cf6, 
+    emissive: 0x8b5cf6, 
+    emissiveIntensity: 0.5,
+    shininess: 100 
+});
+const torus = new THREE.Mesh(geometry, material);
+scene.add(torus);
+
+// Inner glow rings
+const ringGeom = new THREE.TorusGeometry(2.8, 0.05, 16, 100);
+const ringMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.5 });
+const ring = new THREE.Mesh(ringGeom, ringMat);
+scene.add(ring);
+
+// Floating Stars/Particles
+const starsGeometry = new THREE.BufferGeometry();
+const starsCount = 1000;
+const posArray = new Float32Array(starsCount * 3);
+
+for(let i = 0; i < starsCount * 3; i++) {
+    posArray[i] = (Math.random() - 0.5) * 20;
+}
+
+starsGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+const starsMaterial = new THREE.PointsMaterial({
+    size: 0.02,
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.8
+});
+const starParticles = new THREE.Points(starsGeometry, starsMaterial);
+scene.add(starParticles);
+
+camera.position.z = 8;
+
+function animate() {
+    requestAnimationFrame(animate);
+    
+    const time = Date.now() * 0.001;
+    
+    torus.rotation.z += 0.01;
+    torus.scale.set(1 + Math.sin(time) * 0.05, 1 + Math.sin(time) * 0.05, 1);
+    
+    ring.rotation.z -= 0.015;
+    ring.rotation.y = Math.sin(time * 0.5) * 0.2;
+    
+    starParticles.rotation.y += 0.001;
+    
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_3 -->
+<!-- Fallback / Decorative Rings if 3D scene needs extra styling -->
+<div class="absolute inset-0 border-2 border-tertiary/20 rounded-full animate-[spin_20s_linear_infinite]" style="box-shadow: inset 0 0 50px rgba(255, 185, 95, 0.1);"></div>
+<div class="absolute inset-4 border border-primary/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+</div>
+</div>
+<!-- Content Area (Left/Center) -->
+<div class="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left max-w-2xl mt-12 lg:mt-0">
+<!-- Royal Badge -->
+<div class="royal-badge rounded-full px-4 py-1.5 flex items-center gap-2 mb-6 w-fit animate-float">
+<span class="material-symbols-outlined text-[16px]">crown</span>
+<span class="font-label-sm text-label-sm tracking-widest">ROYAL TIER: GOLD</span>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile md:font-display-lg md:text-display-lg text-on-surface mb-6 drop-shadow-lg leading-tight">
+                    The stars have aligned for <br class="hidden md:block"/>
+<span class="royal-gradient-text drop-shadow-[0_0_15px_rgba(208,188,255,0.5)]">Queen Pavani.</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-xl text-lg opacity-90 leading-relaxed backdrop-blur-sm rounded-lg p-2">
+                    Welcome to your royal birthday galaxy — a universe built with memories, magic, gaming dreams, and love.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="btn-primary-glow font-title-lg text-title-lg text-on-primary-container px-8 py-4 rounded-lg flex items-center justify-center gap-2 group">
+<span>Enter Her Kingdom</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">rocket_launch</span>
+</button>
+<button class="btn-secondary-glass font-title-lg text-title-lg text-primary px-8 py-4 rounded-lg flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">auto_awesome</span>
+<span>View Royal Memories</span>
+</button>
+</div>
+</div>
+<!-- Spacer for the 3D portal in desktop view -->
+<div class="hidden lg:block w-[400px]"></div>
+</section>
+<!-- Stat Cards Bento Grid -->
+<section class="relative z-10 w-full mb-12">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="glass-card p-6 flex flex-col gap-4 animate-float" style="animation-delay: 0s;">
+<div class="starfield-overlay"></div>
+<div class="flex justify-between items-start">
+<div class="p-3 rounded-full bg-primary-container/20 text-primary border border-primary/20">
+<span class="material-symbols-outlined text-[28px]">calendar_month</span>
+</div>
+<div class="h-2 w-2 rounded-full bg-tertiary shadow-[0_0_8px_#ffb95f]"></div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Queen's Birthday</p>
+<h3 class="font-headline-md text-[28px] text-on-surface font-bold drop-shadow-md">27 JUNE</h3>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-card p-6 flex flex-col gap-4 animate-float" style="animation-delay: 0.5s;">
+<div class="starfield-overlay"></div>
+<div class="flex justify-between items-start">
+<div class="p-3 rounded-full bg-secondary-container/30 text-secondary border border-secondary/20">
+<span class="material-symbols-outlined text-[28px]">sports_esports</span>
+</div>
+<div class="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_#d0bcff]"></div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Gaming Family</p>
+<h3 class="font-headline-md text-[28px] text-on-surface font-bold drop-shadow-md">17.3K+</h3>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-card p-6 flex flex-col gap-4 animate-float" style="animation-delay: 1s;">
+<div class="starfield-overlay"></div>
+<div class="flex justify-between items-start">
+<div class="p-3 rounded-full bg-surface-bright/50 text-inverse-primary border border-primary-fixed/20">
+<span class="material-symbols-outlined text-[28px]">video_library</span>
+</div>
+<div class="h-2 w-2 rounded-full bg-secondary shadow-[0_0_8px_#ffb0cd]"></div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Videos &amp; Streams</p>
+<h3 class="font-headline-md text-[28px] text-on-surface font-bold drop-shadow-md">434+</h3>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="glass-card p-6 flex flex-col gap-4 animate-float" style="animation-delay: 1.5s; background: linear-gradient(135deg, rgba(26, 11, 46, 0.6), rgba(61, 46, 82, 0.4));">
+<div class="starfield-overlay"></div>
+<div class="flex justify-between items-start">
+<div class="p-3 rounded-full bg-tertiary-container/20 text-tertiary border border-tertiary/30">
+<span class="material-symbols-outlined text-[28px]">all_inclusive</span>
+</div>
+<div class="flex gap-1">
+<div class="h-2 w-2 rounded-full bg-tertiary shadow-[0_0_8px_#ffb95f] animate-pulse"></div>
+<div class="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_#d0bcff] animate-pulse" style="animation-delay: 0.2s"></div>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1 uppercase tracking-wider">Bond Real</p>
+<h3 class="font-headline-md text-[32px] text-tertiary font-bold drop-shadow-[0_0_10px_rgba(255,185,95,0.5)]">∞</h3>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full border border-primary/30 z-50 flex justify-around items-center px-4 py-2 bg-surface-container-highest/20 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] border-t border-white/10 bg-gradient-to-t from-surface-container-lowest/80 to-surface-container-highest/40 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+<!-- Active: Home -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] animate-pulse-slow" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">magic_button</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase">Wishes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">door_open</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase">Portals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-sm text-[10px] mt-1 uppercase">Profile</span>
+</a>
+</nav>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple parallax effect for floating cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            cards.forEach((card, index) => {
+                const depth = (index % 3) + 1;
+                const moveX = (x - 0.5) * 20 / depth;
+                const moveY = (y - 0.5) * 20 / depth;
+                
+                // Only apply subtle transform if not hovering directly on card
+                if(!card.matches(':hover')) {
+                    card.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                }
+            });
+        });
+    </script>
+</body></html>

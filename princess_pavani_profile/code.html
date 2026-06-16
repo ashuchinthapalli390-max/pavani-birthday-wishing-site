@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Princess Pavani | Profile</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#1a0b2e",
+                        "secondary-fixed": "#ffd9e4",
+                        "secondary": "#ffb0cd",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "tertiary": "#ffb95f",
+                        "inverse-primary": "#6d3bd7",
+                        "surface-container": "#27183b",
+                        "surface-tint": "#d0bcff",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-container-low": "#231437",
+                        "primary": "#d0bcff",
+                        "surface-container-lowest": "#150629",
+                        "outline-variant": "#494454",
+                        "on-primary-container": "#340080",
+                        "surface-bright": "#413257",
+                        "primary-container": "#a078ff",
+                        "primary-fixed": "#e9ddff",
+                        "inverse-on-surface": "#38294d",
+                        "on-primary": "#3c0091",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#eddcff",
+                        "on-secondary-fixed-variant": "#8c0053",
+                        "primary-fixed-dim": "#d0bcff",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#3e2400",
+                        "surface-container-high": "#322346",
+                        "surface-variant": "#3d2e52",
+                        "on-secondary-container": "#ffbad3",
+                        "secondary-container": "#aa0266",
+                        "on-surface-variant": "#cbc3d7",
+                        "surface-container-highest": "#3d2e52",
+                        "on-secondary-fixed": "#3e0022",
+                        "background": "#1a0b2e",
+                        "inverse-surface": "#eddcff",
+                        "on-secondary": "#640039",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#5516be",
+                        "outline": "#958ea0",
+                        "on-tertiary": "#472a00",
+                        "surface-dim": "#1a0b2e",
+                        "on-surface": "#eddcff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "tertiary-container": "#ca8100",
+                        "secondary-fixed-dim": "#ffb0cd",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-primary-fixed": "#23005c"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-mobile": "20px"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Playfair Display"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "label-sm": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "display-lg": ["56px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "title-lg": ["20px", { lineHeight: "1.5", fontWeight: "600" }],
+                        "display-lg-mobile": ["40px", { lineHeight: "1.2", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Styles for Cinematic Glassmorphism and Royal Galaxy Theme */
+        body {
+            background-color: theme('colors.background');
+            background-image: radial-gradient(circle at 50% 0%, theme('colors.surface-container-high'), theme('colors.background') 70%);
+            color: theme('colors.on-background');
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(41, 24, 59, 0.4); /* surface-container base */
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(208, 188, 255, 0.15); /* primary tint */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(35, 20, 55, 0.6); /* surface-container-low */
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 176, 205, 0.1); /* secondary tint */
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card:hover {
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 30px rgba(160, 120, 255, 0.3), inset 0 0 20px rgba(255, 176, 205, 0.1);
+        }
+
+        /* Royal Glow & Border Effects */
+        .glow-border {
+            position: relative;
+        }
+        .glow-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, theme('colors.primary-container'), theme('colors.secondary'));
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .glow-border:hover::after {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.95); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: white;
+            box-shadow: 0 0 10px 2px theme('colors.primary');
+            pointer-events: none;
+            opacity: 0;
+            animation: sparkleAnim 1.5s forwards;
+        }
+        @keyframes sparkleAnim {
+            0% { opacity: 1; transform: scale(0) translateY(0); }
+            50% { opacity: 1; transform: scale(1.5) translateY(-20px); }
+            100% { opacity: 0; transform: scale(0) translateY(-40px); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary-container selection:text-on-primary-container relative">
+<!-- Ambient Background Particles (Simulated with CSS for performance) -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-[20%] left-[10%] w-64 h-64 bg-primary/10 rounded-full blur-[100px] animate-pulse-slow"></div>
+<div class="absolute bottom-[10%] right-[10%] w-96 h-96 bg-secondary/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+<div class="absolute top-[40%] right-[30%] w-48 h-48 bg-tertiary/10 rounded-full blur-[80px] animate-pulse-slow" style="animation-delay: 1s;"></div>
+</div>
+<!-- TopNavBar (Shared Component Blueprint) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/10 backdrop-blur-3xl border-b border-primary/20 bg-surface-container/30 shadow-[0_0_20px_rgba(208,188,255,0.3)]">
+<div class="font-display-lg-mobile md:font-display-lg text-primary-container drop-shadow-[0_0_10px_rgba(160,120,255,0.8)] tracking-tight">
+            PAVANI'S GALA
+        </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary-container transition-all duration-300" href="#">Home</a>
+<a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary-container transition-all duration-300" href="#">Wishes</a>
+<a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary-container transition-all duration-300" href="#">Portals</a>
+<a class="text-primary-fixed font-bold border-b-2 border-primary font-body-md text-body-md hover:text-primary-container transition-all duration-300" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">lock_open</span>
+</button>
+<button class="hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">music_note</span>
+</button>
+<button class="hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">volume_up</span>
+</button>
+<button class="hover:text-primary-container transition-all duration-300 active:scale-95 cursor-pointer p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">crown</span>
+</button>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="pt-[120px] pb-[100px] px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto min-h-screen flex flex-col items-center">
+<!-- Hero Profile Section -->
+<section class="w-full flex flex-col items-center mb-16 animate-float">
+<div class="relative w-full max-w-3xl mx-auto mt-8">
+<!-- Royal Profile Card 3D Setup -->
+<div class="glass-panel rounded-[2rem] p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 relative overflow-visible transform transition-transform duration-300 ease-out" id="profile-card" style="transform-style: preserve-3d;">
+<!-- Golden Frame Effect -->
+<div class="absolute inset-0 rounded-[2rem] border-2 border-tertiary/30 pointer-events-none z-10 box-shadow-[inset_0_0_20px_rgba(255,185,95,0.2)]" style="transform: translateZ(10px);"></div>
+<!-- Avatar / Crown Area -->
+<div class="relative group" style="transform: translateZ(30px);">
+<div class="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-primary/50 shadow-[0_0_40px_rgba(208,188,255,0.4)] relative z-10 transition-transform duration-500 group-hover:scale-105">
+<img alt="Profile Image" class="w-full h-full object-cover" data-alt="A cinematic portrait of a regal, elegant young woman with a serene expression, bathed in soft neon lilac and pink lighting. The background is a dark, abstract sci-fi void with subtle starry textures. The lighting highlights her features, creating a majestic, ethereal mood fitting for a 'Queen of the Galaxy' aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmuGfdPsalTiw9PZcOcSDWG_PPnTu771nn2pwgCOE1NA0tEYcfGFTqRflwebKEf9-h8ijUhJe9bj6rOjX6rwvRzwX3TraHpTMjLvL2xpUz4ht3pyAFaQ0rXGxpvFPItDkB2zeug8sXpbkRZ_nQ8FwWGEzK-fQagxJhyISvyzoCu30jCu9mQq4DL3yLO4J364IUL9rsPZeXMjxwvasWNe0XqJOxZQ0QdJsMUNaiXjmvqWc6bg94-kBQLtL_OQHmOtaUy5oZwgFDZQ"/>
+</div>
+<!-- Crown Motif Glow -->
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-tertiary opacity-80 group-hover:opacity-100 group-hover:-translate-y-2 transition-all duration-300 z-20">
+<span class="material-symbols-outlined text-5xl filter drop-shadow-[0_0_15px_rgba(255,185,95,0.8)]" style="font-variation-settings: 'FILL' 1;">crown</span>
+</div>
+<!-- Royal Badge -->
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-tertiary-container to-on-tertiary-fixed text-tertiary-fixed font-label-sm text-label-sm px-4 py-2 rounded-full whitespace-nowrap shadow-[0_4px_15px_rgba(202,129,0,0.5)] border border-tertiary/50 z-20">
+                            Lvl 27 Royal Star
+                        </div>
+</div>
+<!-- Text Area -->
+<div class="flex-1 text-center md:text-left" style="transform: translateZ(20px);">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2 drop-shadow-[0_0_15px_rgba(237,220,255,0.5)]">
+                            Princess Pavani
+                        </h1>
+<p class="font-title-lg text-title-lg text-secondary-fixed mb-6 opacity-90">
+                            1000 Questions, One Cute Soul
+                        </p>
+<div class="flex flex-wrap justify-center md:justify-start gap-4">
+<button class="bg-gradient-to-r from-primary to-secondary text-on-primary-container px-6 py-3 rounded-full font-label-sm text-label-sm font-bold shadow-[0_0_20px_rgba(208,188,255,0.4)] hover:shadow-[0_0_30px_rgba(255,176,205,0.6)] transition-all duration-300 border border-tertiary/50 transform hover:-translate-y-1">
+                                SEND WISH
+                            </button>
+<button class="bg-surface-container-high/50 text-primary-fixed px-6 py-3 rounded-full font-label-sm text-label-sm border border-primary/30 hover:bg-primary/10 transition-all duration-300 backdrop-blur-md">
+                                VIEW GALAXY
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Personality Cards Bento Grid -->
+<section class="w-full mt-12 relative z-10">
+<div class="flex items-center justify-between mb-8 px-4">
+<h2 class="font-headline-md text-headline-md text-primary-fixed flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    Soul Fragments
+                </h2>
+<div class="h-[1px] flex-1 bg-gradient-to-r from-primary/30 to-transparent ml-8"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]" id="cards-container">
+<!-- Card 1 -->
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between glow-border group cursor-pointer lg:col-span-2 interactive-card">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-primary-fixed group-hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 0;">psychology_alt</span>
+                            The Question Queen
+                        </h3>
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-sm text-primary">arrow_outward</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 z-10">
+                        She asks 1000 questions, but every question is just her way of exploring the universe.
+                    </p>
+<div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none">
+<span class="material-symbols-outlined text-9xl text-primary" style="font-variation-settings: 'FILL' 1;">explore</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between glow-border group cursor-pointer interactive-card">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-secondary-fixed group-hover:text-secondary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 0;">anchor</span>
+                            Stubbornly Lovable
+                        </h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 z-10">
+                        Once she decides something, even the stars can’t move her.
+                    </p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between glow-border group cursor-pointer interactive-card">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-primary-fixed group-hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                            Pure Heart Shield
+                        </h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 z-10">
+                        Soft heart, strong soul, silent care.
+                    </p>
+</div>
+<!-- Card 4 -->
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between glow-border group cursor-pointer lg:col-span-2 interactive-card">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-secondary-fixed group-hover:text-secondary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 0;">comedy_mask</span>
+                            Tom &amp; Jerry Mood
+                        </h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 z-10">
+                        Funny fights, silly teasing, little attitude, but full heart.
+                    </p>
+</div>
+<!-- Card 5 -->
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between glow-border group cursor-pointer lg:col-span-2 interactive-card">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-primary-fixed group-hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 0;">sentiment_very_satisfied</span>
+                            Royal Smile
+                        </h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 z-10">
+                        Her smile deserves its own galaxy.
+                    </p>
+</div>
+<!-- Card 6 -->
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between glow-border group cursor-pointer interactive-card">
+<div class="flex items-start justify-between mb-4">
+<h3 class="font-title-lg text-title-lg text-secondary-fixed group-hover:text-secondary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                            Cute Soul Energy
+                        </h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 z-10">
+                        A little dramatic, a little stubborn, but completely special.
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component Blueprint - Mobile Only) -->
+<nav class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-full border border-primary/30 z-50 flex justify-around items-center px-4 py-2 bg-surface-container-highest/20 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] border-t border-white/10 bg-gradient-to-t from-surface-container-lowest/80 to-surface-container-highest/40">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">magic_button</span>
+<span class="font-label-sm text-label-sm">Wishes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-3 hover:bg-primary/10 rounded-full transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">door_open</span>
+<span class="font-label-sm text-label-sm">Portals</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(160,120,255,0.6)] hover:bg-primary/10 transition-all animate-pulse-slow" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Interactive Scripts -->
+<script>
+        // 3D Tilt Effect for Profile Card
+        const profileCard = document.getElementById('profile-card');
+        
+        profileCard.addEventListener('mousemove', (e) => {
+            const rect = profileCard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = ((y - centerY) / centerY) * -10; // Max rotation degrees
+            const rotateY = ((x - centerX) / centerX) * 10;
+            
+            profileCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        profileCard.addEventListener('mouseleave', () => {
+            profileCard.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            profileCard.style.transition = 'transform 0.5s ease-out';
+        });
+
+        profileCard.addEventListener('mouseenter', () => {
+            profileCard.style.transition = 'none';
+        });
+
+        // Sparkle Trail Effect on Grid
+        const cardsContainer = document.getElementById('cards-container');
+        
+        cardsContainer.addEventListener('mousemove', (e) => {
+            if(Math.random() > 0.8) { // Throttle particle creation
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            // Add some randomness to position
+            const offsetX = (Math.random() - 0.5) * 20;
+            const offsetY = (Math.random() - 0.5) * 20;
+            
+            sparkle.style.left = `${x + offsetX + window.scrollX}px`;
+            sparkle.style.top = `${y + offsetY + window.scrollY}px`;
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1500);
+        }
+
+        // Tilt for personality cards
+        const interactiveCards = document.querySelectorAll('.interactive-card');
+        interactiveCards.forEach(card => {
+             card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -5; 
+                const rotateY = ((x - centerX) / centerX) * 5;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+    </script>
+</body></html>
